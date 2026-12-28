@@ -1,0 +1,15 @@
+{
+  "name": "launchyay",
+  "version": "1.0.0",
+  "description": "Launch your product on LaunchYay from your assistant: fill in its page, hand it in, take a free place, check the badge.",
+  "homepage": "https://launchyay.com/assistants",
+  "repository": "https://github.com/LaunchYay/launchyay-mcp",
+  "license": "MIT",
+  "keywords": [
+    "product launch",
+    "startup",
+    "founders",
+    "mcp"
+  ],
+  "mcpServers": ".mcp.json"
+}
