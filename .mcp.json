@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "launchyay": {
+      "type": "http",
+      "url": "https://launchyay.com/mcp"
+    }
+  }
+}
