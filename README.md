@@ -1,5 +1,7 @@
 # LaunchYay: MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-launchyay-launchyay-mcp-18aa44ce/badge.svg)](https://www.tensorblock.co/mcp/servers/github-launchyay-launchyay-mcp-18aa44ce)
+
 Launch your own product on [LaunchYay](https://launchyay.com) from your assistant. It fills in your page from your site, you read it and say yes.
 
 LaunchYay is a launch platform for founders: products launch together every Tuesday, people try them, vote and comment for a week, and each product keeps its own page. Launching is free with our badge on your home page.
