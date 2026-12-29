@@ -1,0 +1,36 @@
+name: check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: The script on Python 3.8 and on a page that is ready
+        run: |
+          docker run --rm -v "$PWD:/w" python:3.8-slim python /w/skills/launch-readiness/scripts/check_page.py https://launchyay.com
+      - name: The script on a page that isn't
+        run: |
+          mkdir -p /tmp/site && cd /tmp/site
+          echo '<!doctype html><html><head><title>Vite App</title><meta name="robots" content="noindex"></head><body><div id="root"></div><a href="/gone">x</a></body></html>' > index.html
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 2
+          python3 "$GITHUB_WORKSPACE/skills/launch-readiness/scripts/check_page.py" http://localhost:8123 | tee /tmp/out.txt || true
+          for w in "still a default" "noindex is set" "no og:image" "/gone (404)"; do grep -qF "$w" /tmp/out.txt || { echo "missing: $w"; exit 1; }; done
+      - name: Agent Skills
+        run: |
+          npm init -y >/dev/null && npm i --no-save @microsoft/vally-cli
+          npx vally lint .
+      - name: Copilot CLI installs it
+        run: |
+          npm i -g @github/copilot
+          copilot --version
+          copilot plugin install "$GITHUB_REPOSITORY"
+          copilot plugin list
+          find ~/.copilot/installed-plugins -maxdepth 5 -name 'SKILL.md' -o -maxdepth 5 -name 'mcp.json' | head
