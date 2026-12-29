@@ -29,7 +29,8 @@ claude plugin install launchyay@launchyay
 **GitHub Copilot CLI**
 
 ```sh
-copilot plugin install LaunchYay/launchyay-mcp
+copilot plugin marketplace add LaunchYay/launchyay-mcp
+copilot plugin install launchyay@launchyay
 ```
 
 It brings the server and both skills.
