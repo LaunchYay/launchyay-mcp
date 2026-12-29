@@ -31,6 +31,7 @@ jobs:
         run: |
           npm i -g @github/copilot
           copilot --version
-          copilot plugin install "$GITHUB_REPOSITORY"
+          copilot plugin marketplace add "$GITHUB_REPOSITORY"
+          copilot plugin install launchyay@launchyay
           copilot plugin list
           find ~/.copilot/installed-plugins -maxdepth 5 -name 'SKILL.md' -o -maxdepth 5 -name 'mcp.json' | head
