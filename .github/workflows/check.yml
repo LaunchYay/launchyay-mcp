@@ -2,6 +2,8 @@ name: check
 on:
   push:
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
 permissions:
   contents: read
 jobs:
@@ -12,6 +14,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: The script is the one in launch-readiness, but for its own name
+        run: |
+          curl -fsS --retry 5 https://raw.githubusercontent.com/LaunchYay/launch-readiness/main/check_page.py | sed '/^AGENT = /d' > /tmp/theirs.py
+          sed '/^AGENT = /d' skills/launch-readiness/scripts/check_page.py | diff /tmp/theirs.py - || { echo "Change the rules in launch-readiness, and bring the script here with them"; exit 1; }
       - name: The script on Python 3.8 and on a page that is ready
         run: |
           docker run --rm -v "$PWD:/w" python:3.8-slim python /w/skills/launch-readiness/scripts/check_page.py https://launchyay.com
