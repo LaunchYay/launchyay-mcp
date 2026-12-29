@@ -109,3 +109,7 @@ Open an issue here, or write to hello@launchyay.com. The [rules](https://launchy
 ## Licence
 
 The files in this repository are under the MIT licence. The licence doesn't cover the service itself.
+
+## Listed on
+
+[Claude Code Marketplace](https://www.claudemarketplace.net/mcp/launchyay), [OpenClaw Directory](https://openclawdir.com/plugins/launchyay-OYw6XQ)
