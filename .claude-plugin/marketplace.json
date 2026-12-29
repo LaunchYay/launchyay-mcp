@@ -1,6 +1,6 @@
 {
   "name": "launchyay",
-  "description": "The plugin of LaunchYay: a skill and an MCP server to launch your own product.",
+  "description": "The plugin of LaunchYay: two skills and an MCP server to get your own product ready and launch it.",
   "owner": {
     "name": "LaunchYay",
     "url": "https://launchyay.com/"
@@ -9,7 +9,7 @@
     {
       "name": "launchyay",
       "source": "./",
-      "description": "Launch your product on LaunchYay from your assistant: fill in its page, hand it in, take a free place, check the badge."
+      "description": "Get a product ready for its launch from the repository: measure what strangers and search engines see, mend it, then launch it on LaunchYay and put the badge in the site's code."
     }
   ]
 }
