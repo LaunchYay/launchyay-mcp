@@ -304,6 +304,8 @@ def look(url, most):
     # own links that lead to an error
     own = []
     for h in p.links:
+        if re.match(r"\s*(?!https?:)[a-z][a-z0-9+.-]*:", h, re.I):  # tel:, mailto: and the like; Python 3.8 takes tel:1 for a path
+            continue
         u = urldefrag(urljoin(final, h))[0]
         if u.startswith("http") and not urlparse(u).path:
             u = urlparse(u)._replace(path="/").geturl()
