@@ -86,7 +86,7 @@ It doesn't pay, vote, comment or take a page down, and it reaches only your own 
 
 Both are Agent Skills, for assistants that read `SKILL.md`.
 
-**[`launch-readiness`](skills/launch-readiness/SKILL.md)** works in your repository, for a launch anywhere, without an account. A [small script](skills/launch-readiness/scripts/check_page.py) measures what strangers, chat apps and search engines get from your home page: the title, the share picture and its real size, `noindex`, the canonical address, the text without scripts, broken own links, words left over from a template. The skill then says where each finding usually comes from, and mends it after your yes. The script runs on its own too, with nothing but Python:
+**[`launch-readiness`](skills/launch-readiness/SKILL.md)** works in your repository, for a launch anywhere, without an account. A [small script](skills/launch-readiness/scripts/check_page.py) measures what strangers, chat apps and search engines get from your home page: the title, the share picture and its real size, `noindex`, `robots.txt`, the canonical address, the text without scripts, broken own links, words left over from a template. The skill then says where each finding usually comes from, and mends it after your yes. The script runs on its own too, with nothing but Python:
 
 ```sh
 python3 skills/launch-readiness/scripts/check_page.py https://example.com
@@ -100,7 +100,7 @@ npx skills add LaunchYay/launchyay-mcp
 
 ## What leaves your computer
 
-The script only opens the page you name, its share picture and its own links, and sends nothing to us. The server gets what your assistant sends when it uses a tool: your website, and the words for your page. What we keep stands on the [privacy page](https://launchyay.com/privacy).
+The script only opens the page you name, its share picture, its `robots.txt`, its icon and its own links, and sends nothing to us. The server gets what your assistant sends when it uses a tool: your website, and the words for your page. What we keep stands on the [privacy page](https://launchyay.com/privacy).
 
 ## Questions, or something wrong
 
