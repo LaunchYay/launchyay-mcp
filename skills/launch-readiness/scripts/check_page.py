@@ -295,8 +295,12 @@ def look(url, most):
         say("mend", "phone", "no viewport, so a phone shows the wide page made small")
     if not p.lang:
         say("look", "language", "no lang on <html>")
-    if "icon" not in p.rel and get(urljoin(final, "/favicon.ico"))[0] != 200:
-        say("look", "icon", "no icon for the browser tab")
+    if "icon" not in p.rel:
+        s = get(urljoin(final, "/favicon.ico"))[0]
+        if s in (404, 410):
+            say("look", "icon", "no icon for the browser tab")
+        elif s != 200:
+            say("unread", "icon", f"/favicon.ico couldn't be opened from here{f', status {s}' if s > 0 else ''}")
     for name, what in (("left over from a template", UNFINISHED), ("words from an example", EXAMPLE)):  # a page can also write about them
         left = sorted({x.group(0) for x in re.finditer(what, text)})
         if left:
