@@ -1,7 +1,7 @@
 {
   "name": "launchyay-mcp",
-  "version": "1.0.0",
-  "description": "Launch your product on LaunchYay from your assistant: fill in its page, hand it in, take a free place, check the badge.",
+  "version": "1.1.0",
+  "description": "Get a product ready for its launch from the repository: measure what strangers and search engines see, mend it, then launch it on LaunchYay and put the badge in the site's code.",
   "mcpServers": {
     "launchyay": {
       "httpUrl": "https://launchyay.com/mcp"

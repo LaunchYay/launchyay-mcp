@@ -9,7 +9,7 @@ LaunchYay is a launch platform for founders: products launch together every Tues
 - Sign-in: OAuth, with your own LaunchYay account. No API key.
 - How to add it, step by step: https://launchyay.com/assistants
 
-This repository holds the description of the server, the settings to add it and a skill. The code of the site isn't here.
+This repository holds the description of the server, the settings to add it and two skills. The code of the site isn't here.
 
 ## Add it
 
@@ -19,12 +19,20 @@ This repository holds the description of the server, the settings to add it and 
 claude mcp add --transport http launchyay https://launchyay.com/mcp
 ```
 
-Then type `/mcp`, choose launchyay and sign in. Or as a plugin, which brings the server and the skill below:
+Then type `/mcp`, choose launchyay and sign in. Or as a plugin, which brings the server and both skills below:
 
 ```sh
 claude plugin marketplace add LaunchYay/launchyay-mcp
 claude plugin install launchyay@launchyay
 ```
+
+**GitHub Copilot CLI**
+
+```sh
+copilot plugin install LaunchYay/launchyay-mcp
+```
+
+It brings the server and both skills.
 
 **Codex**
 
@@ -73,13 +81,25 @@ A client works when it takes a remote server by its address and can sign in with
 
 It doesn't pay, vote, comment or take a page down, and it reaches only your own launches. Before it changes your page, hands it in or takes your place, it has to show you and ask. You end its access under Security in your account.
 
-## The skill
+## The skills
 
-[`skills/launch-on-launchyay`](skills/launch-on-launchyay/SKILL.md) is an Agent Skill for assistants that read `SKILL.md`. It says what to look at before you launch, in which order the tools go, and how to put the badge in your site's code.
+Both are Agent Skills, for assistants that read `SKILL.md`.
+
+**[`launch-readiness`](skills/launch-readiness/SKILL.md)** works in your repository, for a launch anywhere, without an account. A [small script](skills/launch-readiness/scripts/check_page.py) measures what strangers, chat apps and search engines get from your home page: the title, the share picture and its real size, `noindex`, the canonical address, the text without scripts, broken own links, words left over from a template. The skill then says where each finding usually comes from, and mends it after your yes. The script runs on its own too, with nothing but Python:
+
+```sh
+python3 skills/launch-readiness/scripts/check_page.py https://example.com
+```
+
+**[`launch-on-launchyay`](skills/launch-on-launchyay/SKILL.md)** says what to look at before you launch here, in which order the tools go, and how to put the badge in your site's code. It uses the server.
 
 ```sh
 npx skills add LaunchYay/launchyay-mcp
 ```
+
+## What leaves your computer
+
+The script only opens the page you name, its share picture and its own links, and sends nothing to us. The server gets what your assistant sends when it uses a tool: your website, and the words for your page. What we keep stands on the [privacy page](https://launchyay.com/privacy).
 
 ## Questions, or something wrong
 

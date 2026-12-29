@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "launchyay",
+  "version": "1.1.0",
+  "description": "Get a product ready for its launch from the repository: measure what strangers and search engines see, mend it, then launch it on LaunchYay and put the badge in the site's code.",
+  "author": {
+    "name": "LaunchYay",
+    "url": "https://launchyay.com"
+  },
+  "homepage": "https://launchyay.com/assistants",
+  "repository": "https://github.com/LaunchYay/launchyay-mcp",
+  "license": "MIT",
+  "keywords": [
+    "product-launch",
+    "startup",
+    "founders",
+    "open-graph",
+    "seo",
+    "launch-checklist",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "launchyay": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
