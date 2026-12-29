@@ -176,7 +176,7 @@ def look(url, most):
     text = " ".join(" ".join(p.words).split())
     n = len(text.split())
     say("mend" if n < 40 else "ok", "text without scripts",
-        f"{n} words in the HTML that the server sends" + (": if a script draws the rest, many readers never see it" if n < 40 else ""))
+        f"{n} word{'' if n == 1 else 's'} in the HTML that the server sends" + (": if a script draws the rest, many readers never see it" if n < 40 else ""))
     say("ok" if p.h1 == 1 else "look", "main heading", f"{p.h1} h1")
     if "viewport" not in m:
         say("mend", "phone", "no viewport, so a phone shows the wide page made small")
