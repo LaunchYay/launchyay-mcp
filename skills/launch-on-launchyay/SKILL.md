@@ -16,7 +16,7 @@ metadata:
 
 1. **Whose product is it?** Only launch what belongs to the person you work for. If you can't tell, ask.
 2. **Is the server there?** Look for the tools `start_launch`, `update_launch`, `take_place`, `check_badge` and `get_my_launches`. If they are missing, the address to add is `https://launchyay.com/mcp`; the steps for each assistant stand on https://launchyay.com/assistants. The person signs in themselves.
-3. **Does it fit?** Open the product's home page. The rules are at https://launchyay.com/rules. In short: a real product that people can use now. Not taken are a page with only a waiting list, casinos and betting, adult content, token sales, fake followers or reviews, and software that harms. Say so before you start, not after a no.
+3. **Does it fit?** Open the product's home page. The rules are at https://launchyay.com/rules. In short: a real product that people can use now. Not taken are a page with only a waiting list, a site on a free address such as yourproduct.vercel.app (it needs its own domain, a page in an app store or a code repository), casinos and betting, adult content, token sales, fake followers or reviews, and software that harms. Say so before you start, not after a no.
 
 ## Steps
 
