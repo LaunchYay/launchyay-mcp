@@ -151,6 +151,15 @@ class Page(HTMLParser):
             self.words.append(data)
 
 
+def site(netloc):
+    """The site of an address, to compare it: with www or without, and in capitals or its own letters, it is the same one."""
+    try:
+        netloc = netloc.encode("idna").decode()
+    except UnicodeError:
+        pass
+    return re.sub(r"^www\.", "", netloc.lower())
+
+
 def size(b):
     """Width and height of a PNG, GIF, JPEG or WebP, else None."""
     try:
@@ -249,7 +258,7 @@ def look(url, most):
         elif s != 200:
             say("mend", "share picture", f"{pic} answers {s if s > 0 else 'nothing'}")
         elif len(b) > PICTURE_MOST:
-            say("look", "share picture", f"over {PICTURE_MOST // 1_000_000} MB, which most places don't take")
+            say("look", "share picture", f"over {PICTURE_MOST // 1_000_000} MB, which some places don't take")
         elif not wh or not wh[0] or not wh[1]:
             say("look", "share picture", f"{pic} opens, but isn't a PNG, JPEG, GIF or WebP that could be measured")
         elif wh[0] < 600 or not 1.7 <= wh[0] / wh[1] <= 2.1:
@@ -259,7 +268,7 @@ def look(url, most):
         if s == 200 and WHATSAPP <= kb and len(b) <= PICTURE_MOST:
             say("look", "weight of the share picture", f"{kb} KB; WhatsApp asks for less than {WHATSAPP} KB")
     if pic and m.get("twitter:card") != "summary_large_image":
-        say("look", "card on X", "without twitter:card=summary_large_image the picture is shown small")
+        say("look", "card on X", "without twitter:card=summary_large_image the picture may be shown small")
 
     # can it be found
     robots = f"{m.get('robots', '')} {headers.get('X-Robots-Tag', '')}".lower()
@@ -271,10 +280,10 @@ def look(url, most):
         shut = [name for name in SEARCH_ROBOTS if not lets_in(robots, name, path)]
         say("mend" if shut else "ok", "robots.txt", f"keeps out {', '.join(shut)}" if shut else f"lets in {', '.join(SEARCH_ROBOTS)}")
     canon = p.rel.get("canonical")
-    elsewhere = urlparse(urljoin(final, canon)).netloc if canon else host
-    if elsewhere != host and re.search(r"localhost|127\.0\.0\.1|\.vercel\.app|\.netlify\.app|\.pages\.dev", elsewhere):
+    elsewhere = site(urlparse(urljoin(final, canon)).netloc if canon else host)
+    if elsewhere != site(host) and re.search(r"localhost|127\.0\.0\.1|\.vercel\.app|\.netlify\.app|\.pages\.dev", elsewhere):
         say("mend", "canonical", f"points to a test address: {canon}")
-    elif elsewhere != host and not local:
+    elif elsewhere != site(host) and not local:
         say("mend", "canonical", f"points to another host: {canon}")
 
     # what a visitor meets
@@ -288,10 +297,10 @@ def look(url, most):
         say("look", "language", "no lang on <html>")
     if "icon" not in p.rel and get(urljoin(final, "/favicon.ico"))[0] != 200:
         say("look", "icon", "no icon for the browser tab")
-    for level, name, what in (("mend", "left over from a template", UNFINISHED), ("look", "words from an example", EXAMPLE)):
+    for name, what in (("left over from a template", UNFINISHED), ("words from an example", EXAMPLE)):  # a page can also write about them
         left = sorted({x.group(0) for x in re.finditer(what, text)})
         if left:
-            say(level, name, ", ".join(left))
+            say("look", name, ", ".join(left))
     empty = [h for h in p.links if h in ("", "#") or h.lower().startswith("javascript:")]
     if empty:
         say("look", "links to nowhere", f"{len(empty)} links have no address (fine if a script handles them)")
