@@ -41,7 +41,7 @@ Search the repository before you propose anything, and name the file and line wi
 | canonical on a test address | an environment variable for the site's address that isn't set in production |
 | few words without scripts | a page drawn in the browser only: render or prerender the home page on the server; leave the rest of the app as it is |
 | broken own links | a page that was renamed or never made, an anchor in the menu of a template |
-| left over from a template | the template's text, also in the foot, the legal pages and the 404 page |
+| left over from a template | the template's text, also in the foot, the legal pages and the 404 page. A page that writes about "Lorem ipsum" or a TODO is fine |
 | words from an example | a John Doe or "your product here" that may be meant: an example in the product's own text is fine |
 
 ## 3. What the script can't see
