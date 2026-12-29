@@ -35,3 +35,9 @@ jobs:
           copilot plugin install launchyay@launchyay
           copilot plugin list
           find ~/.copilot/installed-plugins -maxdepth 5 -name 'SKILL.md' -o -maxdepth 5 -name 'mcp.json' | head
+      - name: OpenClaw installs it
+        run: |
+          npm i -g openclaw --no-audit --no-fund
+          git clone -q "https://github.com/$GITHUB_REPOSITORY" /tmp/plugin
+          openclaw plugins install /tmp/plugin --force --accept-capabilities
+          openclaw plugins inspect launchyay
